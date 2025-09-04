@@ -1,50 +1,45 @@
-# DeepDiffPDF - Semantic Document Analysis
+# Memory Palace Maker 🏰
 
-🔍 **AI-powered PDF comparison that understands meaning, not just text changes**
+**Navigate Your Knowledge in 3D Space**
 
-DeepDiffPDF is a revolutionary document analysis tool that goes beyond simple text differences to identify semantic changes between PDF documents. Using advanced machine learning embeddings, it highlights what actually changed in meaning.
+Transform your notes and outlines into immersive 3D memory palaces that enhance learning and memory retention through spatial visualization.
 
-![DeepDiffPDF Demo](https://via.placeholder.com/800x400/217-91-60/FFFFFF?text=DeepDiffPDF+Demo)
+![Memory Palace Maker](https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1200&h=600&fit=crop)
 
 ## ✨ Features
 
-- **🎯 Semantic Analysis**: Detects meaningful differences, not just character changes
-- **📊 Side-by-side Comparison**: Clean, professional PDF viewer with highlighted differences  
-- **🎚️ Adjustable Sensitivity**: Fine-tune similarity threshold (50%-100%)
-- **🎨 Visual Diff Categories**:
-  - 🟢 **Added**: New content in Document B
-  - 🔴 **Removed**: Content deleted from Document A  
-  - 🟡 **Modified**: Semantically similar but changed content
-- **📤 Export Options**: Download results as JSON or annotated PDF
-- **🚀 Fast Processing**: Sentence-level analysis with confidence scores
+### 🎮 Interactive 3D Experience
+- **Immersive Navigation**: Explore your knowledge in a fully interactive 3D environment
+- **Spatial Memory**: Leverage the ancient memory palace technique with modern technology
+- **Real-time Interaction**: Hover, click, and navigate through your personalized learning space
 
-## 🛠️ Technology Stack
+### 🧠 Smart Content Processing
+- **Auto-Layout Generation**: Automatically converts markdown and structured notes into spatial 3D layouts
+- **Intelligent Parsing**: Transforms headings into rooms, sections into objects, and concepts into interactive elements
+- **Color-Coded Topics**: Each knowledge domain gets its own color scheme for better organization
 
-### Frontend
-- **React 18** + **TypeScript** - Modern, type-safe UI development
-- **Vite** - Lightning-fast build tool and dev server  
-- **TailwindCSS** - Utility-first styling with custom design system
-- **shadcn/ui** - Beautiful, accessible component library
-- **Lucide React** - Crisp, consistent icons
+### 🎨 Modern Design
+- **Beautiful UI**: Clean, modern interface built with React and Tailwind CSS
+- **Smooth Animations**: Framer Motion powered transitions and interactions
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
 
-### Backend (Planned)
-- **FastAPI** (Python) - High-performance API framework
-- **PyMuPDF** - PDF text extraction and processing
-- **SentenceTransformers** - MiniLM model for semantic embeddings
-- **NumPy/SciPy** - Efficient similarity calculations
+### 🔧 Developer-Friendly
+- **TypeScript**: Full type safety and excellent developer experience
+- **React Three Fiber**: Declarative 3D graphics with React paradigms
+- **Modular Architecture**: Clean, maintainable code structure
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ and npm
-- Modern web browser with PDF support
+- Node.js 18+ 
+- npm or yarn
 
 ### Installation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourname/deepdiffpdf.git
-cd deepdiffpdf
+git clone https://github.com/yourusername/memory-palace-maker.git
+cd memory-palace-maker
 
 # Install dependencies
 npm install
@@ -53,11 +48,105 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:8080` to see DeepDiffPDF in action!
+Visit `http://localhost:5173` to see your Memory Palace Maker in action!
 
-### Production Build
+## 📁 Project Structure
+
+```
+src/
+├── components/
+│   ├── HeroSection.tsx          # Landing page hero with 3D background
+│   ├── MemoryPalaceViewer.tsx   # Main 3D palace component
+│   ├── FeatureCards.tsx         # Feature showcase cards
+│   ├── HowItWorks.tsx          # Step-by-step guide
+│   ├── TechStack.tsx           # Technology showcase
+│   ├── FileUpload.tsx          # Note upload interface
+│   ├── Footer.tsx              # Footer with CTAs
+│   └── ui/                     # Reusable UI components
+├── pages/
+│   └── Index.tsx               # Main application entry
+├── lib/
+│   └── utils.ts               # Utility functions
+└── index.css                  # Global styles and design system
+```
+
+## 🎯 How It Works
+
+### 1. Upload Your Notes 📝
+- Support for Markdown (.md) and text (.txt) files
+- Drag & drop interface or direct text input
+- Paste your existing notes directly into the editor
+
+### 2. AI Processing 🤖
+- Intelligent parsing of document structure
+- Automatic spatial layout generation
+- Rooms created from main headings (# Heading)
+- Objects generated from subheadings (## Subheading)
+- Concepts extracted from bullet points (- Item)
+
+### 3. Explore Your Palace 🎮
+- Navigate with mouse: click & drag to rotate, scroll to zoom
+- Interactive tooltips on hover show detailed information
+- Color-coded objects help categorize different topics
+- Mini-map shows your current location in the palace
+
+### 4. Save & Share 💾
+- Export palace layouts for future use
+- Share with others to help them learn
+- Save progress and return to your palaces anytime
+
+## 🛠 Tech Stack
+
+- **Frontend Framework**: React 18 with TypeScript
+- **3D Graphics**: Three.js with React Three Fiber
+- **3D Helpers**: React Three Drei for common 3D components
+- **Styling**: Tailwind CSS with custom design system
+- **Animations**: Framer Motion for smooth transitions
+- **Icons**: Lucide React for beautiful, consistent icons
+- **Build Tool**: Vite for fast development and optimized builds
+
+## 🎨 Design Philosophy
+
+Memory Palace Maker combines the ancient art of memory palaces with cutting-edge web technology:
+
+- **Spatial Learning**: Leverages human spatial memory capabilities
+- **Visual Hierarchy**: Clear information architecture through 3D space
+- **Interactive Discovery**: Learning through exploration and interaction
+- **Aesthetic Appeal**: Beautiful design that makes learning enjoyable
+
+## 🔮 Future Enhancements
+
+### Planned Features
+- **Backend Integration**: User accounts and cloud storage with FastAPI
+- **Advanced AI**: GPT integration for intelligent content suggestions
+- **Collaboration**: Share and collaborate on memory palaces
+- **Mobile VR**: WebXR support for immersive mobile experiences
+- **Templates**: Pre-built palace templates for common subjects
+- **Analytics**: Learning progress tracking and optimization
+
+### Technical Roadmap
+- Database integration for persistent storage
+- Real-time collaboration features
+- Advanced 3D physics and interactions
+- Export to VR formats (OBJ, GLTF)
+- Offline-first architecture with PWA features
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+
+### Development Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Run type checking
+npm run type-check
+
 # Build for production
 npm run build
 
@@ -65,70 +154,29 @@ npm run build
 npm run preview
 ```
 
-## 📖 How It Works
+## 📸 Screenshots
 
-1. **Upload Documents**: Drag & drop two PDF files into the comparison zones
-2. **AI Processing**: Our semantic analysis engine:
-   - Extracts text page-by-page using PyMuPDF
-   - Generates sentence embeddings with MiniLM-L6-v2
-   - Computes cosine similarity scores between all sentence pairs
-   - Identifies additions, deletions, and semantic modifications
-3. **Visual Results**: View differences with confidence scores and export options
+### Hero Section
+![Hero Section](https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop)
 
-## 🎨 Design Philosophy  
+### 3D Memory Palace
+![3D Palace View](https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=400&fit=crop)
 
-DeepDiffPDF emphasizes **clarity and professionalism**:
-- Clean, minimal interface inspired by tools like GitHub and Notion
-- Semantic color coding for immediate visual comprehension
-- Responsive design that works on all devices
-- Accessibility-first component architecture
-
-## 🔧 Configuration
-
-Adjust the similarity threshold to control detection sensitivity:
-- **High threshold (90%+)**: Only major semantic changes  
-- **Medium threshold (75-89%)**: Balanced detection
-- **Low threshold (50-74%)**: Subtle differences and paraphrasing
-
-## 📈 Roadmap
-
-- [ ] **Backend Integration**: FastAPI + SentenceTransformers  
-- [ ] **Advanced Models**: Support for domain-specific embeddings
-- [ ] **Batch Processing**: Multiple document pairs
-- [ ] **Real-time Collaboration**: Share analysis results
-- [ ] **Custom Models**: Upload your own embedding models
-
-## 🤝 Contributing
-
-We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
+### Interactive Features
+![Interactive Elements](https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=400&fit=crop)
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## 🙏 Acknowledgments
 
-- 📚 [Documentation](https://deepdiffpdf.com/docs)
-- 💬 [Discord Community](https://discord.gg/deepdiffpdf)  
-- 🐛 [Issue Tracker](https://github.com/yourname/deepdiffpdf/issues)
+- Inspired by the ancient Greek and Roman memory palace technique
+- Built with modern web technologies and React ecosystem
+- Special thanks to the Three.js and React Three Fiber communities
 
 ---
 
-## Why This Matters
+**"Turn your knowledge into a palace you'll never forget"** 🏰✨
 
-Traditional diff tools only catch character-level changes. DeepDiffPDF understands context:
-
-**Traditional diff** might miss:
-```
-"Revenue increased 15%" → "Earnings grew 15%"
-```
-
-**DeepDiffPDF** recognizes these are semantically similar but highlights the subtle terminology change that could be important in legal or financial contexts.
-
-Perfect for:
-- 📋 **Contract Reviews** - Spot meaningful clause changes
-- 📊 **Report Comparisons** - Track evolving metrics and insights  
-- 🎓 **Academic Papers** - Identify conceptual modifications
-- ⚖️ **Legal Documents** - Catch critical terminology shifts
-
-*Built with ❤️ for document professionals who demand precision*
+[Live Demo](https://memory-palace-maker.vercel.app) | [Documentation](https://docs.memory-palace-maker.com) | [Community](https://discord.gg/memory-palace-maker)

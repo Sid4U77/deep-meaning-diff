@@ -77,13 +77,17 @@ export default {
 				sm: 'calc(var(--radius) - 4px)'
 			},
 			backgroundImage: {
-				'gradient-primary': 'var(--gradient-primary)',
-				'gradient-subtle': 'var(--gradient-subtle)'
+				"gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+				"gradient-conic":
+					"conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+				"gradient-primary": "var(--gradient-primary)",
+				"gradient-hero": "var(--gradient-hero)",
+				"gradient-card": "var(--gradient-card)",
 			},
 			boxShadow: {
-				'soft': 'var(--shadow-soft)',
+				'glow': 'var(--shadow-glow)',
+				'card': 'var(--shadow-card)',
 				'elevated': 'var(--shadow-elevated)',
-				'upload': 'var(--shadow-upload)'
 			},
 			transitionProperty: {
 				'smooth': 'var(--transition-smooth)'

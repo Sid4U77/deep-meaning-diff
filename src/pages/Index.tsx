@@ -1,101 +1,87 @@
 import { useState } from 'react';
-import { FileUploadZone } from '@/components/FileUploadZone';
-import { PDFViewer } from '@/components/PDFViewer';
-import { DiffControls } from '@/components/DiffControls';
-import { Header } from '@/components/Header';
-import { Card } from '@/components/ui/card';
+import { HeroSection } from '@/components/HeroSection';
+import { MemoryPalaceViewer } from '@/components/MemoryPalaceViewer';
+import { FeatureCards } from '@/components/FeatureCards';
+import { HowItWorks } from '@/components/HowItWorks';
+import { TechStack } from '@/components/TechStack';
+import { Footer } from '@/components/Footer';
+import { FileUpload } from '@/components/FileUpload';
 
 const Index = () => {
-  const [fileA, setFileA] = useState<File | null>(null);
-  const [fileB, setFileB] = useState<File | null>(null);
-  const [similarityThreshold, setSimilarityThreshold] = useState(0.85);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
+  const [notes, setNotes] = useState<string>('');
 
-  const handleFileUpload = (file: File, zone: 'A' | 'B') => {
-    if (zone === 'A') {
-      setFileA(file);
-    } else {
-      setFileB(file);
-    }
+  const handleNotesUpload = (uploadedNotes: string) => {
+    setNotes(uploadedNotes);
+    setShowDemo(true);
   };
 
-  const processDiff = async () => {
-    if (!fileA || !fileB) return;
+  const handleTryDemo = () => {
+    // Load sample notes for demo
+    const sampleNotes = `# Memory Palace Demo
+
+## Frontend Development
+- React fundamentals
+- State management
+- Component architecture
+- Hooks and lifecycle
+
+## 3D Graphics
+- Three.js basics
+- React Three Fiber
+- 3D scene composition
+- Lighting and materials
+
+## Data Structures
+- Arrays and objects
+- Trees and graphs
+- Hash tables
+- Algorithms
+
+## Web APIs
+- Fetch and async
+- LocalStorage
+- WebGL context
+- File handling`;
     
-    setIsProcessing(true);
-    // Simulate processing time
-    setTimeout(() => {
-      setIsProcessing(false);
-    }, 2000);
+    setNotes(sampleNotes);
+    setShowDemo(true);
   };
-
-  const showResults = fileA && fileB && !isProcessing;
 
   return (
-    <div className="min-h-screen bg-gradient-subtle">
-      <Header />
-      
-      <main className="container mx-auto px-4 py-8">
-        {!showResults ? (
-          <div className="max-w-4xl mx-auto space-y-8">
-            <div className="text-center space-y-4">
-              <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent">
-                DeepDiffPDF
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Upload two PDFs to discover semantic differences beyond simple text comparison. 
-                Our AI analyzes meaning, not just words.
-              </p>
-            </div>
-
-            <Card className="p-8 shadow-elevated">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-card-foreground">Document A (Original)</h3>
-                  <FileUploadZone
-                    onFileSelect={(file) => handleFileUpload(file, 'A')}
-                    selectedFile={fileA}
-                    label="Upload first PDF"
-                  />
-                </div>
-                <div className="space-y-4">
-                  <h3 className="text-lg font-semibold text-card-foreground">Document B (Comparison)</h3>
-                  <FileUploadZone
-                    onFileSelect={(file) => handleFileUpload(file, 'B')}
-                    selectedFile={fileB}
-                    label="Upload second PDF"
-                  />
-                </div>
+    <div className="min-h-screen bg-gradient-hero text-foreground">
+      {!showDemo ? (
+        <>
+          <HeroSection onTryDemo={handleTryDemo} />
+          <FeatureCards />
+          <HowItWorks />
+          <TechStack />
+          <FileUpload onNotesUpload={handleNotesUpload} />
+          <Footer />
+        </>
+      ) : (
+        <div className="min-h-screen">
+          <div className="container mx-auto px-4 py-8">
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h1 className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+                  Memory Palace Viewer
+                </h1>
+                <p className="text-muted-foreground mt-2">
+                  Navigate your knowledge in 3D space
+                </p>
               </div>
-
-              {fileA && fileB && (
-                <div className="mt-8 pt-8 border-t">
-                  <DiffControls
-                    threshold={similarityThreshold}
-                    onThresholdChange={setSimilarityThreshold}
-                    onProcess={processDiff}
-                    isProcessing={isProcessing}
-                  />
-                </div>
-              )}
-            </Card>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-semibold">Semantic Differences</h2>
-              <DiffControls
-                threshold={similarityThreshold}
-                onThresholdChange={setSimilarityThreshold}
-                onProcess={processDiff}
-                isProcessing={isProcessing}
-                compact
-              />
+              <button
+                onClick={() => setShowDemo(false)}
+                className="px-6 py-2 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/80 transition-colors"
+              >
+                Back to Home
+              </button>
             </div>
-            <PDFViewer fileA={fileA} fileB={fileB} threshold={similarityThreshold} />
+            <MemoryPalaceViewer notes={notes} />
           </div>
-        )}
-      </main>
+        </div>
+      )}
     </div>
   );
 };
